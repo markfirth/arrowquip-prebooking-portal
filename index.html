@@ -311,6 +311,57 @@ body.trips-layout-on #sysHealth{display:none !important;}
 .kb-board-wrap{flex:1 1 auto;overflow:auto;padding:6px 8px 10px;min-height:0;width:100%;}
 .kb-board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:start;width:100%;min-width:0;}
 .kb-list{display:flex;flex-direction:column;gap:4px;width:100%;max-width:none;min-width:0;}
+/* Phase 1 Excel-style itinerary (travel-planner.js) */
+.tp-wrap{display:flex;flex-direction:column;gap:6px;width:100%;min-width:0;}
+.tp-subnav{display:flex;flex-wrap:wrap;gap:2px;padding:2px 0 6px;border-bottom:1px solid var(--line-soft,#e5e7eb);margin-bottom:4px;}
+.tp-tab{appearance:none;border:0;background:transparent;padding:5px 10px;font:600 11px Frutiger,'Open Sans',Arial,sans-serif;color:#6b7280;cursor:pointer;border-radius:4px;}
+.tp-tab:hover{color:var(--aq-red,#cf202f);background:#fff7f8;}
+.tp-tab.on{color:var(--aq-red,#cf202f);background:#fff;box-shadow:inset 0 -2px 0 var(--aq-red,#cf202f);}
+.tp-day{background:#fff;border:1px solid var(--line-soft,#e5e7eb);border-radius:6px;overflow:hidden;}
+.tp-dayh{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:6px 10px;background:#fafbfc;border-bottom:1px solid var(--line-soft,#e5e7eb);font-size:12px;}
+.tp-dayh::-webkit-details-marker{display:none;}
+.tp-dayh b{font-size:12px;font-weight:700;color:var(--aq-black,#111);}
+.tp-dayh span{font-size:11px;color:#8b9096;}
+.tp-dayh.today{box-shadow:inset 2px 0 0 var(--aq-red,#cf202f);}
+.tp-dayb{padding:0;overflow-x:auto;}
+.tp-table{width:100%;border-collapse:collapse;font-size:12px;}
+.tp-table th{text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:#8b9096;padding:5px 8px;border-bottom:1px solid var(--line-soft,#e5e7eb);background:#fff;white-space:nowrap;}
+.tp-table td{padding:4px 8px;border-bottom:1px solid #f3f4f6;vertical-align:middle;color:#1f2328;}
+.tp-row:hover{background:#fafbfc;}
+.tp-row.on{background:#fff7f8;outline:1px solid #fecaca;}
+.tp-row.conflict{background:#fef2f2;}
+.tp-row.conflict td{color:#991b1b;}
+.tp-leg td{padding:2px 8px;background:#f9fafb;border-bottom:1px dashed #e5e7eb;font-size:11px;color:#6b7280;}
+.tp-time{white-space:nowrap;width:72px;}
+.tp-place{min-width:120px;}
+.tp-inp{width:100%;max-width:110px;height:26px;border:1px solid transparent;border-radius:3px;padding:0 5px;font:inherit;background:transparent;}
+.tp-inp:hover,.tp-inp:focus{border-color:#d1d5db;background:#fff;outline:none;}
+.tp-dur{max-width:64px;}
+.tp-status{height:26px;border:1px solid #e5e7eb;border-radius:3px;font:inherit;font-size:11px;padding:0 4px;background:#fff;max-width:150px;}
+.tp-status.tone-grey{border-color:#d1d5db;color:#4b5563;}
+.tp-status.tone-blue{border-color:#93c5fd;color:#1d4ed8;background:#eff6ff;}
+.tp-status.tone-amber{border-color:#fcd34d;color:#b45309;background:#fffbeb;}
+.tp-status.tone-green{border-color:#86efac;color:#15803d;background:#f0fdf4;}
+.tp-status.tone-red{border-color:#fca5a5;color:#b91c1c;background:#fef2f2;}
+.tp-actions{white-space:nowrap;text-align:right;}
+.tp-act{appearance:none;border:0;background:transparent;color:#6b7280;font:600 11px Frutiger,'Open Sans',Arial,sans-serif;cursor:pointer;padding:2px 5px;border-radius:3px;}
+.tp-act:hover{color:var(--aq-red,#cf202f);background:#fff7f8;}
+.tp-act.danger:hover{color:#b91c1c;}
+.tp-add{appearance:none;border:1px dashed #d1d5db;background:#fff;color:#6b7280;font:600 11px Frutiger,'Open Sans',Arial,sans-serif;padding:4px 10px;border-radius:4px;cursor:pointer;}
+.tp-add:hover{border-color:var(--aq-red,#cf202f);color:var(--aq-red,#cf202f);}
+.tp-addrow td{padding:6px 8px;border-bottom:0;}
+.tp-sf{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.4px;padding:1px 4px;border-radius:3px;vertical-align:middle;}
+.tp-sf.ok{background:#eef2ff;color:#3730a3;}
+.tp-sf.miss{background:#f3f4f6;color:#9ca3af;}
+.tp-locwarn{appearance:none;border:1px solid #fcd34d;background:#fffbeb;color:#b45309;font:600 10px Frutiger,'Open Sans',Arial,sans-serif;padding:1px 5px;border-radius:3px;cursor:pointer;margin-left:4px;}
+.tp-muted{color:#9ca3af;font-size:12px;}
+.tp-pane{padding:8px 0;}
+.tp-filters{margin-bottom:8px;font-size:12px;color:#4b5563;}
+.tp-notes{width:100%;min-height:140px;border:1px solid #e5e7eb;border-radius:6px;padding:10px;font:13px/1.45 Frutiger,'Open Sans',Arial,sans-serif;resize:vertical;}
+.tp-assist{display:flex;align-items:center;gap:8px;padding:8px 0 4px;flex-wrap:wrap;}
+.tp-assist label{font:700 11px Frutiger,'Open Sans',Arial,sans-serif;color:#6b7280;text-transform:uppercase;letter-spacing:.3px;}
+.tp-assist input{flex:1 1 220px;height:30px;border:1px solid #e5e7eb;border-radius:4px;padding:0 8px;font:12px Frutiger,'Open Sans',Arial,sans-serif;background:#f9fafb;color:#9ca3af;}
+.tp-table.callsheet .tp-inp{max-width:220px;}
 .kb-col,.kb-day{
   background:#fff;border:1px solid var(--line-soft);border-radius:6px;
   display:flex;flex-direction:column;overflow:hidden;
@@ -2534,7 +2585,7 @@ function syncSalesforce(){ var b=document.getElementById('sfSyncBtn'); if(b) b.d
 function loadSFDealers(opts){
   var force=opts&&opts.force;
   try{
-    pbApiFetch('/api/salesforce-dealers?v=2'+(force?'&refresh=1&_='+Date.now():''),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+    pbApiFetch('/api/salesforce-dealers?v=3'+(force?'&refresh=1&_='+Date.now():''),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
       if(!j||!j.ok||!Array.isArray(j.dealers)){ console.warn('[SF] Master Sheet sync: no data returned',j); _sfSync={connected:false,at:Date.now()}; cloudBadge('Salesforce sync failed'); return; }
       SF_BY_ID={}; SF_BY_NAME={}; _sfLkMemo={}; var matched=0;
       j.dealers.forEach(function(sf){ if(sf.id)SF_BY_ID[sf.id]=sf; if(sf.name)SF_BY_NAME[_sfNorm(sf.name)]=sf; });
@@ -5387,8 +5438,12 @@ function renderPlanner(opts){
   if(tb) tb.innerHTML=kbToolbarHTML(focus);
   var weeksEl=document.getElementById('weeks');
   if(weeksEl){
-    weeksEl.className='weeks kb-list';
-    weeksEl.innerHTML=teamRepBannerHTML()+kanbanWeekHTML(focus);
+    if(window.AQPlanner && typeof AQPlanner.renderInto==='function' && focus!=='remote'){
+      AQPlanner.renderInto(weeksEl, focus);
+    } else {
+      weeksEl.className='weeks kb-list';
+      weeksEl.innerHTML=teamRepBannerHTML()+kanbanWeekHTML(focus);
+    }
   }
   try{ wireTripRepBanner(); }catch(e){}
   /* keep legacy pool hidden but populated for any code that reads it */
@@ -6323,7 +6378,7 @@ function _hcOverall(){ var v=Object.keys(HEALTH.checks).map(function(k){return H
   if(v.some(function(c){return c.status==='fail';}))return 'fail'; if(v.some(function(c){return c.status==='warn';})||HEALTH.flags.length)return 'warn'; return 'ok'; }
 function runHealth(){
   HEALTH.at=Date.now();
-  pbApiFetch('/api/salesforce-dealers?v=2',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+  pbApiFetch('/api/salesforce-dealers?v=3',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
     if(j&&j.ok&&Array.isArray(j.dealers)&&j.dealers.length){ _hcSet('Salesforce','ok',j.count+' dealers'+((j.meta&&j.meta.stale)?' · cached':'')); }
     else _hcSet('Salesforce','warn','no dealer data returned');
   }).catch(function(){ _hcSet('Salesforce','fail','endpoint unreachable'); });
@@ -7543,9 +7598,14 @@ function apptStatusOf(ref){
     var x=(XVISITS||[]).filter(function(v){return v.id===id;})[0];
     confirmed=!!(x&&x.done);
   }
-  var st=meta.status||(confirmed?'confirmed':'planned');
-  if(st==='completed') return {status:'completed', meta:meta, confirmed:true};
-  if(st==='confirmed'||confirmed) return {status:'confirmed', meta:meta, confirmed:true, needsReconfirm:!!meta.needsReconfirm};
+  /* Rich statuses (attempting/awaiting/callback/…) live in APPTMETA; wire
+     APPT/XVISITS.done remains the confirmed boolean for scheduling locks. */
+  var rich=meta.richStatus||meta.status||(confirmed?'confirmed':'planned');
+  if(rich==='not_contacted'||rich==='attempting'||rich==='awaiting'||rich==='callback'||rich==='cancelled'){
+    return {status:rich, meta:meta, confirmed:false, needsReconfirm:false};
+  }
+  if(rich==='completed'||meta.status==='completed') return {status:'completed', meta:meta, confirmed:true};
+  if(rich==='confirmed'||meta.status==='confirmed'||confirmed) return {status:'confirmed', meta:meta, confirmed:true, needsReconfirm:!!meta.needsReconfirm};
   return {status:'planned', meta:meta, confirmed:false};
 }
 function dvViewInitial(d,wk){
@@ -7743,19 +7803,26 @@ function setApptStatus(ref,status){
   var dealerId, isPB;
   APPTMETA=APPTMETA||{};
   var meta=APPTMETA[ref]=APPTMETA[ref]||{};
-  meta.status=status;
+  var rich=String(status||'planned');
+  /* Map expanded call-sheet statuses onto the confirmed wire boolean.
+     Only confirmed/completed lock the schedule; everything else is flexible. */
+  var wire=(rich==='confirmed'||rich==='completed')?rich:'planned';
+  meta.richStatus=rich;
+  /* Keep meta.status as the UI-facing label (rich) so call sheet / itinerary
+     round-trip; confirmed boolean still comes from APPT / XVISITS.done. */
+  meta.status=(wire==='confirmed'||wire==='completed')?wire:rich;
   meta.by=(typeof pbWho==='function'?pbWho():'user');
   meta.at=new Date().toISOString();
   meta.stampedTime=apptStampTime(ref);
   meta.needsReconfirm=false;
   if(kind==='i'){
     dealerId=id; isPB=(vType(id)==='prebook');
-    if(status==='planned'){ delete APPT[id]; }
+    if(wire==='planned'){ delete APPT[id]; }
     else { APPT[id]=true; }
   } else {
     var x=XVISITS.filter(function(v){return v.id===id;})[0]; if(!x) return;
     dealerId=x.dealer; isPB=(x.type!=='visit');
-    x.done=(status!=='planned');
+    x.done=(wire!=='planned');
   }
   if(isPB) syncCommitments(dealerId);
   savePlan(); refreshPlanner();
@@ -17707,5 +17774,6 @@ if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostn
 <script src="/smart-entry.js?v=se2"></script>
 <script src="/my-team.js?v=mt4"></script>
 <script src="/travel-coord.js?v=tc1"></script>
+<script src="/travel-planner.js?v=tp1"></script>
 </body>
 </html>

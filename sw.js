@@ -6,7 +6,7 @@
    - Supabase, Salesforce, Nominatim and OSM tiles are NEVER cached. Plan data must
      always come from the network, or a stale tab could show a plan that no longer
      exists. */
-const CACHE = 'aq-prebooking-v15';  /* v15: pin unlocated stops (Farmers Feed) on map */
+const CACHE = 'aq-prebooking-v16';  /* v16: Phase 1 Excel itinerary + call sheet */
 const PRECACHE = [
   '/icons/icon-192.png',
   '/icons/icon-512.png',
@@ -55,6 +55,8 @@ self.addEventListener('fetch', function (e) {
       || url.pathname === '/smart-entry.js'
       || url.pathname === '/scheduling.js'
       || url.pathname === '/year-glance.js'
+      || url.pathname === '/travel-coord.js'
+      || url.pathname === '/travel-planner.js'
       || url.pathname === '/sw.js'
       || /\/api\//.test(url.pathname) === false);
 

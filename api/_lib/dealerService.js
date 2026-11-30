@@ -195,6 +195,7 @@ function mapDealer(acc, opp27, opp26won, loadCount, contact, opp26any) {
     contactName: contact ? contact.Name || null : null,
     contactMobile: contact ? contact.MobilePhone || null : null,
     contactPhone: contact ? contact.Phone || null : null,
+    contactEmail: contact ? contact.Email || null : null,
     contactTitle: contact ? contact.Title || null : null,
     // Original 2026 Pre-Booking commitment: the 2026 prebooking Opportunity's
     // Prebooked_Value__c regardless of stage. null (not 0) when Salesforce has
@@ -248,9 +249,9 @@ async function fetchAllDealers() {
   let contacts = []
   try {
     contacts = await queryAll(base, instanceUrl, accessToken,
-      `SELECT AccountId, Name, Title, Phone, MobilePhone FROM Contact ` +
+      `SELECT AccountId, Name, Title, Phone, MobilePhone, Email FROM Contact ` +
       `WHERE Account.RecordType.Name = 'Arrowquip Dealer' ` +
-      `AND (Phone != null OR MobilePhone != null) ` +
+      `AND (Phone != null OR MobilePhone != null OR Email != null) ` +
       `ORDER BY LastModifiedDate DESC`)
   } catch { contacts = [] }
 
